@@ -1,0 +1,43 @@
+{
+ "cavp_id": "41337",
+ "cavp_cert": "A8727",
+ "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=41337",
+ "implementation": "SAP SE Garden Linux 1877 Kernel Cryptographic Module (RFC4106EIV_AESNI_ASM)",
+ "product_id": "21578",
+ "description": "The Linux kernel crypto API implementation provides cryptographic services to Linux kernel space software components and user space via the AF_ALG interface. The following cipher implementation is covered: RFC4106 GCM with external IV generation assembler block mode using Intel AES-NI AES implementation.",
+ "version": "6.12.98-cloud",
+ "type": "SOFTWARE",
+ "first_validated": "7/7/2026",
+ "vendor": "SAP SE",
+ "vendor_website": "https://www.sap.com",
+ "oes": [
+  {
+   "name": "Garden Linux 1877 on EC2 c8i.metal-48xl on Intel® Granite Rapids Xeon® 6975P-C",
+   "details": [
+    "software: Garden Linux 1877 on EC2 c8i.metal-48xl",
+    "  Linux distribution developed by SAP SE.",
+    "processor: Xeon® 6975P-C",
+    "  Processor Xeon® 6975P-C (processor family x86_64) from Intel®",
+    "  family: x86_64",
+    "  manufacturer: Intel®",
+    "  series: Granite Rapids"
+   ]
+  }
+ ],
+ "algorithms": [
+  {
+   "algorithm": "AES-GCM",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: External",
+    "Key Length: 128, 192, 256",
+    "Tag Length: 64, 96, 128",
+    "IV Length: 96",
+    "Payload Length: 120, 128, 248, 256",
+    "AAD Length: 64, 96"
+   ]
+  }
+ ],
+ "fetched": "2026-12-08"
+}

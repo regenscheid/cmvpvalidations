@@ -1,0 +1,70 @@
+{
+ "cavp_id": "31865",
+ "cavp_cert": "C1424",
+ "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=31865",
+ "implementation": "Ethernet 2 x 400G MACsec PHY",
+ "product_id": "11817",
+ "description": "MT3722MQ, MT3729MQ MT3722MBQ, MT3723PQ, MT3729MBQ and MT3725PQ based on A8602 project support standard compliant IEEE 802.1AE MACsec functionality on all ports for all speed modes.",
+ "version": "A8602",
+ "type": "HARDWARE",
+ "first_validated": "12/10/2019",
+ "vendor": "Mediatek Inc.",
+ "vendor_website": "http://www.mediatek.tw",
+ "oes": [
+  {
+   "name": "Ethernet 2 x 400G MACsec PHY",
+   "details": [
+    "device: Ethernet 2 x 400G MACsec PHY"
+   ]
+  }
+ ],
+ "algorithms": [
+  {
+   "algorithm": "AES-ECB",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Encrypt",
+    "Key Length: 128, 256"
+   ]
+  },
+  {
+   "algorithm": "AES-GCM",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: External",
+    "Key Length: 128, 256",
+    "Tag Length: 128",
+    "IV Length: 96",
+    "Payload Length: 104, 128, 256, 408",
+    "AAD Length: 8, 160, 256, 384"
+   ]
+  },
+  {
+   "algorithm": "AES-GMAC",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: External",
+    "Key Length: 128, 256",
+    "Tag Length: 128",
+    "IV Length: 96",
+    "AAD Length: 8, 160, 256, 384"
+   ]
+  },
+  {
+   "algorithm": "AES-XPN",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "Key Length: 128, 256",
+    "Payload Length: 0, 104, 128, 256, 408",
+    "AAD Length: 8, 160, 256, 384",
+    "Tag Length: 128",
+    "IV Generation: External",
+    "Salt Generation: External"
+   ]
+  }
+ ],
+ "fetched": "2026-12-08"
+}

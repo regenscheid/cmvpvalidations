@@ -1,0 +1,66 @@
+{
+ "cavp_id": "41338",
+ "cavp_cert": "A8728",
+ "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=41338",
+ "implementation": "SAP SE Garden Linux 1877 Kernel Cryptographic Module (AESNI_AVX)",
+ "product_id": "21579",
+ "description": "The Linux kernel crypto API implementation provides cryptographic services to Linux kernel space software components and user space via the AF_ALG interface. The following cipher implementation is covered: AES-NI + AVX AES implementation.",
+ "version": "6.12.98-cloud",
+ "type": "SOFTWARE",
+ "first_validated": "7/7/2026",
+ "vendor": "SAP SE",
+ "vendor_website": "https://www.sap.com",
+ "oes": [
+  {
+   "name": "Garden Linux 1877 on EC2 c8i.metal-48xl on Intel® Granite Rapids Xeon® 6975P-C",
+   "details": [
+    "software: Garden Linux 1877 on EC2 c8i.metal-48xl",
+    "  Linux distribution developed by SAP SE.",
+    "processor: Xeon® 6975P-C",
+    "  Processor Xeon® 6975P-C (processor family x86_64) from Intel®",
+    "  family: x86_64",
+    "  manufacturer: Intel®",
+    "  series: Granite Rapids"
+   ]
+  }
+ ],
+ "algorithms": [
+  {
+   "algorithm": "AES-GCM",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: External",
+    "Key Length: 128, 192, 256",
+    "Tag Length: 32, 64, 96, 104, 112, 120, 128",
+    "IV Length: 96",
+    "Payload Length: 128-65536 Increment 128",
+    "AAD Length: 0-65536 Increment 8"
+   ]
+  },
+  {
+   "algorithm": "AES-GMAC",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: External",
+    "Key Length: 128, 192, 256",
+    "Tag Length: 32, 64, 96, 104, 112, 120, 128",
+    "IV Length: 96",
+    "AAD Length: 0-65536 Increment 8"
+   ]
+  },
+  {
+   "algorithm": "AES-XTS Testing Revision 2.0",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "Key Length: 128, 256",
+    "Payload Length: 128-65536 Increment 8",
+    "Tweak Mode: Hex",
+    "Data Unit Length Matches Payload Length"
+   ]
+  }
+ ],
+ "fetched": "2026-12-08"
+}

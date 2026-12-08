@@ -1,0 +1,76 @@
+{
+ "cavp_id": "41331",
+ "cavp_cert": "A8721",
+ "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=41331",
+ "implementation": "SAP SE Garden Linux 1877 Kernel Cryptographic Module (ECDSA_C)",
+ "product_id": "21572",
+ "description": "The Linux kernel crypto API implementation provides cryptographic services to Linux kernel space software components and user space via the AF_ALG interface. The following cipher implementation is covered: Generic C non-optimized ECDSA signature operation.",
+ "version": "6.12.98-cloud",
+ "type": "SOFTWARE",
+ "first_validated": "7/7/2026",
+ "vendor": "SAP SE",
+ "vendor_website": "https://www.sap.com",
+ "oes": [
+  {
+   "name": "Garden Linux 1877 on EC2 c8g.metal-24xl on Amazon Web Services (AWS) Graviton4 AWS Graviton4",
+   "details": [
+    "processor: AWS Graviton4",
+    "  Processor AWS Graviton4 (processor family ARM64) from Amazon Web Services (AWS)",
+    "  family: ARM64",
+    "  manufacturer: Amazon Web Services (AWS)",
+    "  series: Graviton4",
+    "software: Garden Linux 1877 on EC2 c8g.metal-24xl",
+    "  Linux distribution developed by SAP SE."
+   ]
+  },
+  {
+   "name": "Garden Linux 1877 on EC2 c8i.metal-48xl on Intel® Granite Rapids Xeon® 6975P-C",
+   "details": [
+    "software: Garden Linux 1877 on EC2 c8i.metal-48xl",
+    "  Linux distribution developed by SAP SE.",
+    "processor: Xeon® 6975P-C",
+    "  Processor Xeon® 6975P-C (processor family x86_64) from Intel®",
+    "  family: x86_64",
+    "  manufacturer: Intel®",
+    "  series: Granite Rapids"
+   ]
+  }
+ ],
+ "algorithms": [
+  {
+   "algorithm": "ECDSA KeyGen (FIPS186-5)",
+   "oe": 0,
+   "capabilities": [
+    "Curve: P-256, P-384",
+    "Secret Generation Mode: testing candidates"
+   ]
+  },
+  {
+   "algorithm": "ECDSA KeyGen (FIPS186-5)",
+   "oe": 1,
+   "capabilities": [
+    "Curve: P-256, P-384",
+    "Secret Generation Mode: testing candidates"
+   ]
+  },
+  {
+   "algorithm": "ECDSA SigVer (FIPS186-5)",
+   "oe": 0,
+   "capabilities": [
+    "  Capabilities:",
+    "    Curve: P-256, P-384, P-521",
+    "    Hash Algorithm: SHA2-224, SHA2-256, SHA2-384, SHA2-512"
+   ]
+  },
+  {
+   "algorithm": "ECDSA SigVer (FIPS186-5)",
+   "oe": 1,
+   "capabilities": [
+    "  Capabilities:",
+    "    Curve: P-256, P-384, P-521",
+    "    Hash Algorithm: SHA2-224, SHA2-256, SHA2-384, SHA2-512"
+   ]
+  }
+ ],
+ "fetched": "2026-12-08"
+}
