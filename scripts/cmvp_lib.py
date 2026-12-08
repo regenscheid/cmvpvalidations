@@ -184,6 +184,45 @@ def note_refs(note):
     return out
 
 
+# Malformed CSRC rows: a date (#1992 "02/06/14:") or a caveat fragment (#3866 "key establishment
+# methodology provides…") in the algorithm column, or an algorithm with its certificate text spilled
+# into the same cell and the second cell empty (#3575 "KTS(AES Cert. #C409; key establishment…").
+_DATE_CELL = re.compile(r"^\d{1,2}/\d{1,2}/\d{2,4}:?$")
+_FRAGMENT_CELL = re.compile(r"^[a-z]\S*(?:\s+\S+){3,}$")
+_CUT_CELL = re.compile(r"^([A-Za-z][\w-]*)\s*\(([^()]*)$")
+_SPILLED_CELL = re.compile(r"^([A-Za-z][\w-]*(?:[ -][\w-]+)*?)\s*\(\s*(.*\bCerts?[.,].*?)\)?$")
+
+
+# FIPS 140-1/140-2 tables are typed by hand: one row can name several algorithms ("Triple-DES MAC;
+# DSA/SHA-1", "HMAC-SHA-1 and HMAC-SHA-256") and names vary in spacing and spelling. Spelling variants
+# map to the name CSRC itself uses most; synonyms (DSS, HMAC-SHS, DSA/SHS) are left as written.
+NAME_ALIASES = {
+    "HMAC SHA-1": "HMAC-SHA-1", "HMAC/SHA-1": "HMAC-SHA-1", "ShA-1": "SHA-1", "Triple-SHA-1": "SHA-1",
+    "Triple DES": "Triple-DES", "Triples-DES": "Triple-DES", "TDES": "Triple-DES", "Triple-DES-MAC": "Triple-DES MAC",
+    "AES CCM": "AES-CCM", "AES CMAC": "AES-CMAC", "AES GMAC": "AES-GMAC", "KAS SSC": "KAS-SSC", "DSA/SHA": "DSA/SHA-1",
+    # CAVP's older names for the SHA-2 sizes
+    **{f"{p}SHA-{n}": f"{p}SHA2-{n}" for p in ("", "HMAC-") for n in ("224", "256", "384", "512")},
+}
+
+
+def table_names(name):
+    """The algorithms a FIPS 140-1/140-2 table row names, each in its usual spelling."""
+    out, parts, depth, start = [], [], 0, 0
+    for m in re.finditer(r"[()]|\s*[;,]\s*|\s+and\s+|:\s+(?=[A-Z])", name):  # separators outside parentheses
+        tok = m.group(0)
+        if tok in "()":
+            depth += 1 if tok == "(" else -1
+        elif depth == 0:
+            parts.append(name[start:m.start()]); start = m.end()
+    parts.append(name[start:])
+    for part in parts:
+        part = re.sub(r"([-/])\s+", r"\1", part).strip(" ,;:")
+        part = NAME_ALIASES.get(part, part)
+        if part and part not in out:
+            out.append(part)
+    return out or [name]
+
+
 def _approved_table(fragment):
     out = []
     for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", fragment, re.S):
@@ -191,6 +230,20 @@ def _approved_table(fragment):
         if len(tds) < 2 or not text(tds[0]):
             continue
         alg = text(tds[0])
+        if _DATE_CELL.match(alg) or _FRAGMENT_CELL.match(alg):
+            continue  # no algorithm named: its certificates can't be attributed
+        spilled = _SPILLED_CELL.match(alg) if not text(tds[1]) else None
+        if spilled:
+            name, note = spilled.group(1).strip(), spilled.group(2).strip()
+            # "SHS(Certs. #3720, #3721": the cell's own name is the algorithm word legacy numbers need
+            cited = note_refs(note) if re.match(r"\w+\s+Certs?\b", note) else note_refs(f"{name} {note}")
+            out += [{"algorithm": name, "cavp_cert": c, "cavp_id": "", "cavp_ref": r, "note": note,
+                     "from_note": True, "spilled": True} for c, r in cited]
+            continue
+        cut = _CUT_CELL.match(alg) if not text(tds[1]) else None
+        if cut:  # "CKG(vendor affirmed", "ENT(P": the cell ends before its closing parenthesis (#2927, #3252)
+            out.append({"algorithm": cut.group(1), "cavp_cert": cut.group(2).strip(), "cavp_id": ""})
+            continue
         links = re.findall(r'<a href="[^"]*details\?source=([^&"]+)&(?:amp;)?number=([^"&]+)"[^>]*>([^<]*)</a>', tds[1])
         if not links:  # "vendor affirmed", "AES Cert. #5907 and HMAC Cert. #3889; key establishment ...", ...
             note = text(tds[1])
@@ -212,7 +265,11 @@ def _approved_table(fragment):
         extra = re.sub(r"^Certs?\.\s*|#|,?\s*\band\b|,", " ", extra).strip()
         if extra:
             out[-1]["note"] = extra
-    return out
+    # A spilled row usually repeats a proper row of the same table (#3575): keep it only if it adds a citation.
+    proper = {(e["algorithm"], e.get("cavp_ref")) for e in out if not e.get("spilled")}
+    out = [{k: v for k, v in e.items() if k != "spilled"} for e in out
+           if not (e.get("spilled") and (e["algorithm"], e.get("cavp_ref")) in proper)]
+    return [dict(e, algorithm=n) for e in out for n in table_names(e["algorithm"])]
 
 
 _PHONE_LIKE = re.compile(r"(\d[\s.()+-]*){7,}")
@@ -373,7 +430,8 @@ def parse_cavp(cavp_id, page):
             oes.append({"name": oe_name, "details": details})
         alg = re.search(r'<a href="Validation-Notes#([^"]*)">\s*<b>(.*?)</b>', tds[1], re.S)
         caps = re.search(r'<ul class="list[^"]*">.*</ul>', tds[1], re.S)
-        entry = {"algorithm": text(alg.group(2)) if alg else text(tds[1])[:80],
+        # Legacy names carry a trailing colon on CSRC ("DSA KeyGen (FIPS186-2):"); other pages cite them without.
+        entry = {"algorithm": (text(alg.group(2)) if alg else text(tds[1])[:80]).rstrip(": "),
                  "oe": oe_idx[key], "capabilities": _li_lines(caps.group(0)) if caps else []}
         cap_id = re.search(r"ShowCaps\((\d+)\)", tds[1])
         if cap_id and not caps:  # collapsed view: capabilities load per row from the REST API
