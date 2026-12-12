@@ -1,0 +1,78 @@
+{
+ "cavp_id": "40367",
+ "cavp_cert": "A7757",
+ "url": "https://csrc.nist.gov/projects/cryptographic-algorithm-validation-program/details?validation=40367",
+ "implementation": "Silvus Hardware Crypto Module",
+ "product_id": "20544",
+ "description": "The Silvus Hardware Crypto Library implements the AES GCM 256-bit cryptographic functions for use in Silvus Technologies SC4000 and SL5200 Series mesh radios.",
+ "version": "streamscape_HardwareGCM_v2.0",
+ "type": "HARDWARE",
+ "first_validated": "12/11/2025",
+ "vendor": "Silvus Technologies",
+ "vendor_website": "http://www.silvustechnologies.com",
+ "oes": [
+  {
+   "name": "Silvus OS v1.0 on Xilinx Zynq 7000",
+   "details": [
+    "software: Silvus OS v1.0",
+    "hardware: Xilinx Zynq 7000",
+    "  Hardware"
+   ]
+  },
+  {
+   "name": "Silvus OS v2.0 on Polar Fire MPFS250T",
+   "details": [
+    "processor: Polar Fire MPFS250T",
+    "software: Silvus OS v2.0",
+    "microarchitecture: U54/E51 with RISC-V"
+   ]
+  }
+ ],
+ "algorithms": [
+  {
+   "algorithm": "AES-ECB",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Encrypt",
+    "Key Length: 256"
+   ]
+  },
+  {
+   "algorithm": "AES-ECB",
+   "oe": 1,
+   "capabilities": [
+    "Direction: Encrypt",
+    "Key Length: 256"
+   ]
+  },
+  {
+   "algorithm": "AES-GCM",
+   "oe": 0,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: Internal",
+    "IV Generation Mode: 8.2.1",
+    "Key Length: 256",
+    "Tag Length: 96",
+    "IV Length: 96",
+    "Payload Length: 512-12288 Increment 512",
+    "AAD Length: 8, 16, 32, 64"
+   ]
+  },
+  {
+   "algorithm": "AES-GCM",
+   "oe": 1,
+   "capabilities": [
+    "Direction: Decrypt, Encrypt",
+    "IV Generation: Internal",
+    "IV Generation Mode: 8.2.1",
+    "Key Length: 256",
+    "Tag Length: 96",
+    "IV Length: 96",
+    "Payload Length: 512-12288 Increment 512",
+    "AAD Length: 8, 16, 32, 64"
+   ]
+  }
+ ],
+ "fetched": "2026-12-12"
+}
